@@ -93,10 +93,11 @@ const CONFIG = {
       capacity: 40,
       pay: 'https://mka0tn6z.autosns.app/pd/Rsi8Sc7JLB',
       venue: {
-        name: 'SENBA KITCHEN GREEN HOUSE ハービスプラザ店（西梅田）',
-        address: '大阪市北区梅田2丁目5-25 ハービスプラザ B2F',
-        note: '貸切（立食）',
-        map: ''
+        // 2026-12-24 会場変更（とーるさんより）。旧：SENBA KITCHEN GREEN HOUSE ハービスプラザ店
+        name: 'XEX WEST（THE BAR）',
+        address: '大阪市北区梅田2丁目2-22 ハービスENT 7F',
+        note: '',
+        map: 'https://maps.app.goo.gl/dM76uHNeTCGJqLiK9'
       },
       // 開始〜終了（2026-11-14 確定）
       time: '17:00〜19:00',
@@ -117,7 +118,7 @@ const CONFIG = {
       pay: 'https://mka0tn6z.autosns.app/pd/sxqMkld2ZQ',
       // 両部は第1部・第2部の枠を1つずつ使います（GAS側で判定）
       consumes: ['part1', 'part2'],
-      note: '第1部と第2部は同じ番地（梅田2-5-25）です。お移動はごくわずかです。',
+      note: '第2部の会場は、第1部の会場のすぐ近く（ハービスENT 7F）です。',
       // 第1部終了〜第2部受付開始のあいだについては、触れない方針
       // （2026-11-14 とーるさん「この辺は大丈夫です気にしないで」）
       gap_note: ''
