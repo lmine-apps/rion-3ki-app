@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>懇親会 参加費のお支払い｜凛穏塾 3期生</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#07172c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=22">
+<style>
+  /* このページだけの小さな調整。共通の style.css は触りません */
+  #k-due { margin-bottom: 16px; }
+  #k-plan { margin-bottom: 16px; }
+  #k-paid-cal { margin-top: 14px; }
+  #k-card-after { margin-top: 14px; }
+  #k-btn-repick { margin-top: 12px; }
+  #k-paid-badge { background: #e6f4ea; color: #1e6b3a; font-weight: 700; letter-spacing: .08em; }
+</style>
+</head>
+<body class="js-fade">
+
+<!-- ============================================================
+     凛穏塾 3期生｜懇親会（卒業式 第2部）参加費のお支払いページ
+     2026-12-24 作成
+
+     ・3期生の方だけにお送りするページです。ご参加の受付はもう済んでいるので、
+       ここでするのは「お支払い」だけです。お名前の入力などはありません。
+     ・日時と会場は、卒業式の受付ページと同じ js/config.js の「第2部」を読みます。
+       会場が変わったときは、あちらを直せばここも変わります。
+     ・このページだけの文言（ごあいさつ・ご返金の決まりなど）は js/konshinkai.js の上のほうです。
+     ============================================================ -->
+
+<header class="head">
+  <div class="head__inner">
+    <p class="kicker">RION JUKU / GRADUATION PARTY</p>
+    <h1 class="head__title" id="k-title">凛穏塾 3期生 懇親会</h1>
+    <p class="head__sub" id="k-date">—</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="fontsize">
+    <span class="fontsize__label">文字サイズ</span>
+    <button type="button" data-fs="normal">中</button>
+    <button type="button" data-fs="large">大</button>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="loading__mark"></div>
+    <p>読み込んでいます…</p>
+  </div>
+
+  <!-- ============================================================
+       画面1｜お支払いのご案内
+       ============================================================ -->
+  <section id="screen-pay" class="screen">
+
+    <div class="card" data-fade>
+      <p class="eyebrow">PARTY</p>
+      <h2 class="card__title">懇親会のご案内</h2>
+      <div id="k-lead"></div>
+      <dl class="info info--hero" id="k-info"></dl>
+    </div>
+
+    <div class="divider" aria-hidden="true"><i></i></div>
+
+    <div class="card card--entry" data-fade>
+      <p class="eyebrow eyebrow--entry">PAYMENT</p>
+      <h2 class="card__title card__title--entry">参加費のお支払いはこちら</h2>
+
+      <div class="plan" id="k-plan"></div>
+
+      <!-- お支払いの受付中 -->
+      <div id="k-open" hidden>
+        <p class="due" id="k-due" hidden>お支払いの期限　<b id="k-due-text">—</b></p>
+        <h3 class="sub-title">お支払い方法をお選びください</h3>
+        <div class="payopts payopts--cta" id="k-payopts"></div>
+        <p class="alert" id="k-pay-error" hidden></p>
+
+        <!-- カードを押したあとに出ます。決済ページが開かなかったときの押し直し用です -->
+        <div id="k-card-after" hidden>
+          <p class="note">決済ページを開きました。お手続きが終わりますと、凛穏塾の公式LINEにご連絡がまいります。<br>
+            画面が開かなかった場合は、下のボタンをお押しください。</p>
+          <a class="btn btn--ghost" id="k-reopen" href="#" target="_blank" rel="noopener">決済ページをひらく</a>
+        </div>
+        <p class="note" id="k-other-pay"></p>
+      </div>
+
+      <!-- お支払いの受付を終えたあと -->
+      <div id="k-closed" hidden>
+        <p class="alert" id="k-closed-note"></p>
+      </div>
+    </div>
+
+    <div class="card" id="k-cancel-card" hidden data-fade>
+      <p class="eyebrow">CANCEL &amp; REFUND</p>
+      <details class="acc acc--bare">
+        <summary>お取り消しについて</summary>
+        <ul class="lines" id="k-cancel"></ul>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       画面｜銀行振込のご案内（サロン生の受付ページと同じ流れです）
+       ============================================================ -->
+  <section id="screen-bank" class="screen">
+    <div class="card">
+      <h2 class="card__title">お振込先のご案内</h2>
+      <div class="picked" id="k-bank-picked"></div>
+      <p class="due">お振込の期限　<b id="k-bank-due">—</b></p>
+      <dl class="bank" id="k-bank-info"></dl>
+      <p class="note" id="k-bank-note"></p>
+
+      <div id="k-bank-todo">
+        <h3 class="sub-title">お振り込みが済みましたら</h3>
+        <p class="note">※ お知らせは、<b>お振込がお済みになってから</b>お願いいたします。まだの方は、このままページを閉じていただいて大丈夫です。お振込のあとで、もう一度このページをお開きください。</p>
+        <form class="form" id="k-form-bank">
+          <div class="field">
+            <label class="field__label" for="k-holder">お振込のお名義</label>
+            <input type="text" id="k-holder" maxlength="40" placeholder="例）ヤマダ ハナコ">
+          </div>
+          <div class="field">
+            <label class="field__label" for="k-paidon">お振込日（お振り込みになった日）</label>
+            <input type="date" id="k-paidon">
+          </div>
+          <p class="alert" id="k-bank-error" hidden></p>
+          <button type="submit" class="btn" id="k-btn-report">振り込みましたとお知らせする</button>
+        </form>
+      </div>
+
+      <!-- 「振り込みました」をいただいたあと -->
+      <div id="k-bank-reported" hidden>
+        <p class="donelead">お知らせをうけつけております。</p>
+      </div>
+
+      <p class="note">ご入金を確認できましたら、公式LINEへご連絡をさしあげます。</p>
+      <button type="button" class="btn btn--ghost" id="k-btn-repick">お支払い方法を変える</button>
+      <p class="alert" id="k-repick-error" hidden></p>
+    </div>
+  </section>
+
+  <section id="screen-bank-done" class="screen">
+    <div class="card card--done">
+      <h2 class="card__title">お知らせをうけつけました</h2>
+      <p class="donelead">ご連絡ありがとうございます。<br>ご入金を確認できましたら、公式LINEへご連絡をさしあげます。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       画面2｜お支払いが済んだ方（当日のご案内）
+       ============================================================ -->
+  <section id="screen-paid" class="screen">
+
+    <div class="card card--done">
+      <p class="daybadge" id="k-paid-badge">決済済み</p>
+      <h2 class="card__title">当日のご案内</h2>
+      <div id="k-paid-lead"></div>
+      <div id="k-paid-part"></div>
+      <div id="k-paid-cal"></div>
+    </div>
+
+    <div class="card" data-fade>
+      <p class="note">ご変更・ご不明な点は、凛穏塾の公式LINEへご連絡ください。</p>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       うまく開けなかったとき
+       ============================================================ -->
+  <section id="screen-nouid" class="screen">
+    <div class="card">
+      <h2 class="card__title">公式LINEからお開きください</h2>
+      <p class="note">このページは、凛穏塾の公式LINEのボタンからお開きいただく必要があります。<br>
+        お手数ですが、LINEのトーク画面にもどって、ご案内のボタンをもう一度お押しください。</p>
+    </div>
+  </section>
+
+  <section id="screen-error" class="screen">
+    <div class="card">
+      <h2 class="card__title">うまく開けませんでした</h2>
+      <p class="note">通信の調子が悪いようです。少し経ってから、もう一度お開きください。</p>
+      <button type="button" class="btn" onclick="location.reload()">もう一度よみこむ</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <img class="foot__logo" src="assets/logo-light-320.png" alt="凛穏塾" width="54">
+  <p>凛穏塾</p>
+  <p class="foot__links">
+    <a id="link-tokusho" href="#" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
+    <a id="link-privacy" href="#" target="_blank" rel="noopener">プライバシーポリシー</a>
+  </p>
+  <p id="foot-ver" style="opacity:.4"></p>
+</footer>
+
+<div class="waitbar" id="waitbar">お待ちください…</div>
+
+<script src="js/config.js?v=22"></script>
+<script src="js/konshinkai.js?v=2"></script>
+</body>
+</html>
